@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0% , #764ba2 100%);
+        }
+
+    .container{
+        background-color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 350px;
+    }
+
+    h2{
+        color:#333;
+        margin-bottom: 1.5rem;
+    }
+
+    input{
+        width: 80%;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 6px;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.3s;
+
+
+    }
+
+    input:focus{
+        border-color: #764ba2;
+    }
+
+    button{
+       margin-top: 1rem;
+       padding: 12px 24px;
+       background-color: #764ba2;
+       color: white;
+       border: none;
+       border-radius: 6px;
+       font-size: 1rem;
+       cursor: pointer;
+       transition: background 0.3s, transform 0.2s ;
+    }
+
+    button:hover{
+        background-color: #5a377d;
+    }
+
+    button:active{
+        transform: scale(0.98);
+    }
+
+    #greetingDisplay{
+        margin-top: 1.5rem;
+        font-size: 1.2rem;
+        font-weight: bold;
+        color:#764ba2;
+        min-height: 1.5em;
+    }
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Who are You?</h2>
+        <input type="text" id="nameInput" placeholder="Enter your name..."><br>
+        <button onclick="displayGreeting()">Greet me!</button>
+        <div id="greetingDisplay"></div>
+    </div>
+
+
+    <script>
+        function displayGreeting() {
+                const name = document.getElementById('nameInput').value.trim();
+                const display = document.getElementById('greetingDisplay');
+
+                if (name) {
+                    display.innerText = `Welcome, ${name}!`;
+                  
+                    display.style.opacity = 0;
+                    setTimeout(() => {
+                        display.style.transition = "opacity 0.5s";
+                        display.style.opacity = 1;
+                    }, 10);
+                } else {
+                    display.innerText = "Please enter a name first!";
+                    display.style.color = "#e74c3c"; 
+                }
+            }
+    </script>
+</body>
+</html>
